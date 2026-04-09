@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cập Nhật Thực Đơn</title>
+</head>
+<body>
+<h2>Hiệu chỉnh món ăn</h2>
+
+<form th:action="@{/ex3/update}" th:object="${dish}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <div>
+        <label for="name">Tên món:</label>
+        <input type="text" th:field="*{name}" id="name" required />
+    </div>
+    <br/>
+    <div>
+        <label for="price">Giá tiền:</label>
+        <input type="number" th:field="*{price}" id="price" required />
+    </div>
+    <br/>
+    <button type="submit">Cập nhật</button>
+    <a th:href="@{/ex3/list}">Quay lại</a>
+</form>
+</body>
+</html>

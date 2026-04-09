@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Danh sach thuc don</title>
+  <style>
+    table { width: 50%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
+    .error-msg { color: white; background-color: #ff4d4d; padding: 10px; border-radius: 5px; margin-bottom: 15px; display: inline-block; }
+    .btn-edit { color: blue; text-decoration: none; font-weight: bold; }
+    .btn-edit:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<h2>Quan ly thuc don nha hang</h2>
+
+<div th:if="${errorMessage}" class="error-msg">
+  <span th:text="${errorMessage}"></span>
+</div>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Ten mon an</th>
+    <th>Gia tien</th>
+    <th>Hanh dong</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="d : ${dishes}">
+    <td th:text="${d.id}">1</td>
+    <td th:text="${d.name}">Phở Bò</td>
+    <td th:text="${#numbers.formatDecimal(d.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">50.000 VNĐ</td>
+    <td>
+      <a class="btn-edit" th:href="@{|/ex3/edit/${d.id}|}">Chinh sua</a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<p th:if="${#lists.isEmpty(dishes)}">Danh sach thuc don dang trong</p>
+
+</body>
+</html>
